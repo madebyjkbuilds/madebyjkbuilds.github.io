@@ -93,9 +93,7 @@ const DATA = {
         { label: "Envios Pet", url: "https://apps.apple.com/pk/app/envios-pet-petshop-delivery/id1494697865" },
         { label: "PeepPeep", url: "https://apps.apple.com/pk/app/peeppeep/id6538722099" },
         { label: "AFC Gourmet", url: "https://apps.apple.com/pk/app/afc-gourmet/id1502899378" },
-        { label: "My Barista", url: "https://apps.apple.com/pk/app/my-barista/id1367861444" },
-        { label: "BeepBeep", url: "https://apps.apple.com/pk/app/beepbeep/id1588939564" },
-        { label: "Oyanow", url: "https://apps.apple.com/pk/app/oyanow/id1248784384" },
+        { label: "My Barista", url: "https://apps.apple.com/us/app/my-barista/id1367861444" },
         { label: "Pronto Shopping", url: "https://apps.apple.com/pk/app/pronto-shopping/id1621448175" },
         { label: "Jet Groceries", url: "https://apps.apple.com/pk/app/jet-groceries/id1472247279" }
       ]
@@ -124,15 +122,11 @@ const DATA = {
         "Designed UI mockups before development",
         "Built and shipped the apps on the App Store"
       ],
-      result: "Apps including ChemoWave, TextPoet and The Winning Seat",
+      result: "Shipped apps including ChemoWave, TextPoet and The Winning Seat (since retired from the App Store)",
       tech: ["Swift", "Objective-C", "UIKit"],
       screenshots: [],
       accent: "#7c5cff",
-      links: [
-        { label: "ChemoWave", url: "https://itunes.apple.com/us/app/chemowave/id1199851760?mt=8" },
-        { label: "TextPoet", url: "https://itunes.apple.com/us/app/textpoet/id1229982224?mt=8" },
-        { label: "The Winning Seat", url: "https://itunes.apple.com/us/app/the-winning-seat/id1017603426?mt=8" }
-      ]
+      links: []
     }
   ],
 

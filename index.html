@@ -33,7 +33,7 @@
   a{color:inherit}
   img{max-width:100%;display:block}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-  section{padding:88px 0}
+  section{padding:88px 0;scroll-margin-top:60px}
   .eyebrow{color:var(--cyan);font-weight:600;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin:0 0 10px}
   h2{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:0 0 36px;font-weight:700}
   .muted{color:var(--muted)}
@@ -140,6 +140,8 @@
   .contact{text-align:center;padding:56px 28px;background:linear-gradient(160deg,rgba(14,86,230,.35),rgba(6,26,85,.4));border:1px solid var(--card-b);border-radius:28px}
   .contact h2{margin-bottom:12px}
   .contact p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+  .email-line{margin:16px 0 0;font-size:15px}
+  .email-line a{color:#8fd3ff;text-decoration:none;border-bottom:1px dashed rgba(143,211,255,.5)}
   .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
   footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px}
 
@@ -250,7 +252,11 @@
       <p class="eyebrow">Contact</p>
       <h2>Have an AI or app idea?</h2>
       <p>Whether it's an AI feature, a new app, a stubborn crash or a store launch, I'd love to hear about it.</p>
-      <a class="btn btn-primary" id="emailBtn" href="#">Email me</a>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary" id="emailBtn" href="#" target="_blank" rel="noopener">Email me</a>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy email</button>
+      </div>
+      <p class="email-line"><a id="mailtoLink" href="#"></a></p>
       <div class="socials" id="socials"></div>
     </div>
   </div></section>
@@ -323,7 +329,21 @@
 
   // Contact
   const c = D.contact || {};
-  if (c.email) $('emailBtn').href = 'mailto:' + c.email.replace(/[\[\]]/g,''); else $('emailBtn').style.display='none';
+  if (c.email) {
+    const em = c.email.replace(/[\[\]]/g,'');
+    // Gmail compose works even when no mail app is set up on the visitor's computer
+    $('emailBtn').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(em) + '&su=' + encodeURIComponent('Project enquiry');
+    $('mailtoLink').href = 'mailto:' + em; $('mailtoLink').textContent = em;
+    $('copyBtn').onclick = async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(em); ok = true; } catch (e) {
+        const t = document.createElement('textarea'); t.value = em; document.body.appendChild(t); t.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+      }
+      $('copyBtn').textContent = ok ? 'Copied ✓' : em;
+      setTimeout(() => { $('copyBtn').textContent = 'Copy email'; }, 2200);
+    };
+  } else { $('emailBtn').style.display='none'; $('copyBtn').style.display='none'; }
   $('socials').innerHTML = [['linkedin','LinkedIn'],['fiverr','Fiverr'],['github','GitHub'],['stackoverflow','Stack Overflow'],['x','X']]
     .filter(([k]) => c[k]).map(([k,l]) => linkBtn(c[k], l)).join('');
   $('footer').textContent = `© ${new Date().getFullYear()} ${D.name}. Built with care.`;
